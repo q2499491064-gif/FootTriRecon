@@ -32,7 +32,7 @@ The paper that describes the method is in preparation; citation details will be 
 
 ```bash
 python -m venv .venv && . .venv/bin/activate        # Windows: .venv\Scripts\activate
-pip install numpy==2.1.3 scipy==1.14.1 opencv-python==4.10.0.84 pillow pytest scikit-image openpyxl matplotlib trimesh==4.5.2
+pip install numpy==2.1.3 scipy==1.14.1 opencv-python==4.10.0.84 pillow pytest==9.1.1 scikit-image openpyxl matplotlib trimesh==4.5.2
 cd project/A4MarkProject/project
 python -m pytest tests/test_marked_a4_v2.py -q      # synthetic data, no photos needed
 
