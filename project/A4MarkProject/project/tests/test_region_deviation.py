@@ -82,7 +82,8 @@ def test_sigma_r_block(dome):
 
 def _fake_run(person, side, bias, sd, kind='photo_mesh'):
     s = dict(n=100, mean=bias, sd=sd, p95_abs=abs(bias) + 2 * sd, far_frac=0.0)
-    return dict(person=person, side=side, kind=kind, params={}, modes=dict(r0=dict(zones={z: dict(scan_to_mesh=s, mesh_to_scan=s) for z in rd.ZONES + rd.EXTRA_ZONES})))
+    return dict(person=person, side=side, kind=kind, params={}, modes=dict(r0=dict(whole=dict(scan_to_mesh=s, mesh_to_scan=s),
+                                                                                  zones={z: dict(scan_to_mesh=s, mesh_to_scan=s) for z in rd.ZONES + rd.EXTRA_ZONES})))
 
 
 def test_summary_pool_splits_variance():
