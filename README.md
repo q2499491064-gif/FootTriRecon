@@ -19,6 +19,7 @@ The paper that describes the method is in preparation; citation details will be 
 | `project/A4MarkProject/environment/` | Requirements, Windows install scripts, PyTorch3D build notes for RTX 50-series (sm_120) |
 | `literature/notes/measurement_spec_prototype/` | Reference prototype of the dimension-measurement specification (spec v2.4); `reconstruction/mvp/soft_measure.py` and `tests/test_mvp_girth.py` import it |
 | `project/shoe_cavity/` | Part 2: section-driven chance-constrained shoe cavity optimisation, wrap design, printable shoe body (`pip install -e project/shoe_cavity[test]`; exact versions in `requirements-lock.txt`) |
+| `project/shoe_cavity/docs/M3_results.json`, `M3_foot3d_summary.json` | Stored part-2 results the C7/C8 tables and their tests read (four synthetic development feet; Foot3D aggregate statistics only) |
 | `datasets/MarkTable/marktable.pdf` | The printed calibration sheet (print at 100 %, A4) |
 
 ## Not included
@@ -31,7 +32,7 @@ The paper that describes the method is in preparation; citation details will be 
 
 ```bash
 python -m venv .venv && . .venv/bin/activate        # Windows: .venv\Scripts\activate
-pip install numpy==2.1.3 scipy==1.14.1 opencv-python==4.10.0.84 pillow pytest
+pip install numpy==2.1.3 scipy==1.14.1 opencv-python==4.10.0.84 pillow pytest scikit-image openpyxl matplotlib trimesh==4.5.2
 cd project/A4MarkProject/project
 python -m pytest tests/test_marked_a4_v2.py -q      # synthetic data, no photos needed
 
