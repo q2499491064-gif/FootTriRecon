@@ -17,7 +17,8 @@ The paper that describes the method is in preparation; citation details will be 
 | `project/A4MarkProject/project/visualization/` | Local three.js viewer for meshes |
 | `project/A4MarkProject/project/tests/` | Unit tests (synthetic data only) |
 | `project/A4MarkProject/environment/` | Requirements, Windows install scripts, PyTorch3D build notes for RTX 50-series (sm_120) |
-| `project/shoe_cavity/` | Part 2: section-driven chance-constrained shoe cavity optimisation, wrap design, printable shoe body (`pip install -e project/shoe_cavity[test]`) |
+| `literature/notes/measurement_spec_prototype/` | Reference prototype of the dimension-measurement specification (spec v2.4); `reconstruction/mvp/soft_measure.py` and `tests/test_mvp_girth.py` import it |
+| `project/shoe_cavity/` | Part 2: section-driven chance-constrained shoe cavity optimisation, wrap design, printable shoe body (`pip install -e project/shoe_cavity[test]`; exact versions in `requirements-lock.txt`) |
 | `datasets/MarkTable/marktable.pdf` | The printed calibration sheet (print at 100 %, A4) |
 
 ## Not included
