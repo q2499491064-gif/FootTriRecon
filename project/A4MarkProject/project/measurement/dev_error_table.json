@@ -1,0 +1,31 @@
+{
+ "std": {
+  "FL": 4.99,
+  "FW": 4.23,
+  "BW": 4.45,
+  "HW": 5.32,
+  "BG": 8.24,
+  "IG": 6.87,
+  "IG_GB": 8.93
+ },
+ "bias": {
+  "FL": -1.57,
+  "FW": -1.89,
+  "BW": -1.01,
+  "HW": -0.5,
+  "BG": 0.3,
+  "IG": -9.76,
+  "IG_GB": -14.18
+ },
+ "n": {
+  "FL": 13,
+  "FW": 13,
+  "BW": 13,
+  "HW": 13,
+  "BG": 13,
+  "IG": 13,
+  "IG_GB": 13
+ },
+ "source": "Foot3D 13 cases P0 (step 1, convention 1a: fit and scan each on their own contact surface; fit = multistart FOCUS-O selected = base of H2; 0042 left out; error = fit - scan, std with ddof=1)",
+ "not_included": "IH, TH, BH, HPH: the fits of Foot3D sink into the floor and the contact quantile lifts them by 10-12 mm, which is not transferable to the C5 chain (contact constraint); they stay at the assumed sigma and carry assumed_sigma_unvalidated"
+}

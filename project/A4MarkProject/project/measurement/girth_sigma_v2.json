@@ -1,0 +1,32 @@
+{
+ "schema": "girth_sigma_v2/1",
+ "provenance": "dev_estimate",
+ "girth_method": "v2",
+ "recipe": "m1 fitted on the true W, H' of the UQ fBW scans (qc ok), robust B4 width (girth_regression_r2.robust_w, UQ fBW prior), default heights (E3 for BG, E1 for IG_GB)",
+ "samples": "b4_addviews_sim.py --mode uq --n 3 --sets C0 --masks d0 --seed 0, B4 gate |FL error| <= 6, |FW error| <= 8 mm, E3 leave one person out (girth_estimate_stats.sample_rows)",
+ "statistic": "sigma_reg = RMS of the leave-one-person-out residual, bias included; k68, k95 = quantiles of |residual| / sigma_reg",
+ "notes": [
+  "The IG_GB sigma comes from synthetic leave-one-person-out and includes a systematic bias of about -6 mm (truth - prediction: G_hat too large); the true error in the target domain is to be rechecked on real-person data in v3.",
+  "The deployed m1 is trained on the true W, H' of the scans; the earlier contract sigma (5d: BG 6.17, IG_GB 7.46) belonged to the 5d recipe trained on B4 W, H'.  This second mismatch is resolved by keeping the coefficients and stating sigma as measured."
+ ],
+ "planes": {
+  "BG": {
+   "sigma_reg": 7.048266323158035,
+   "k68": 0.6613912652329368,
+   "k95": 2.0817180924100698,
+   "bias": -1.0602787434254681,
+   "sd": 6.983391785964914,
+   "n": 228,
+   "persons": 99
+  },
+  "IG_GB": {
+   "sigma_reg": 11.015388692208413,
+   "k68": 0.5957186096048228,
+   "k95": 2.435132802183764,
+   "bias": -6.013663428798497,
+   "sd": 9.249316671240322,
+   "n": 228,
+   "persons": 99
+  }
+ }
+}

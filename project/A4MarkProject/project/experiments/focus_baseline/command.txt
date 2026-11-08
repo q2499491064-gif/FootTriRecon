@@ -1,0 +1,3 @@
+D:\Miniconda\envs\a4scale-foot\python.exe experiments\focus_baseline\run_baseline.py --config experiments\focus_baseline\config.yaml --results experiments\focus_baseline\results.json --attempt-log outputs\focus_baseline\attempt_logs\0037_run_004.log
+D:\Miniconda\envs\a4scale-foot\python.exe experiments\focus_baseline\verify_baseline.py --config experiments\focus_baseline\config.yaml --results experiments\focus_baseline\results.json
+D:\Miniconda\envs\a4scale-foot\python.exe -m pytest -q tests/test_focus_baseline.py

@@ -1,0 +1,23 @@
+phase: 5
+sample_id: "0037"
+view_id: IMG_6342
+input:
+  rgb: outputs/focus_demo/multiview_0037/prediction/IMG_6342/rgb.png
+  toc: outputs/focus_demo/multiview_0037/prediction/IMG_6342/toc.png
+output_dir: outputs/focus_toc_visualization/0037/IMG_6342
+toc_contract:
+  layout: HWC
+  dtype: uint8
+  channel_order: RGB stores normalized XYZ
+  orientation_transform: none
+  value_transform: none
+correspondence_layout:
+  columns: 3
+  rows: 2
+  panels:
+    - RGB
+    - raw normalized XYZ TOC
+    - TOC foreground mask
+    - X/red
+    - Y/green
+    - Z/blue

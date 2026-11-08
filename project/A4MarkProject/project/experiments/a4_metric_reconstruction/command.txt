@@ -1,0 +1,2 @@
+D:/Miniconda/envs/a4scale-foot/python.exe experiments/a4_metric_reconstruction/verify_oracle.py --output outputs/a4_metric_reconstruction/oracle_20260910 --results experiments/a4_metric_reconstruction/results.json
+D:/Miniconda/envs/a4scale-foot/python.exe experiments/a4_metric_reconstruction/synthetic/verify.py

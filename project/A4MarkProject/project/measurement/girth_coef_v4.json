@@ -1,0 +1,53 @@
+{
+ "schema": "girth_coef_v4/1",
+ "provenance": "dev_estimate",
+ "girth_method": "v4",
+ "recipe": "m1 (G = a + b W + c H') fitted on W_rule, H', G of the UQ fBW scans (qc ok); W_rule = scan width read at rho_med H' (medial extreme) and rho_lat H' (lateral extreme) with the priors of direct_measure/height_priors.json (scripts/wp1/ghat_b4rule_width.py); the width prior of the clip refitted on W_rule",
+ "rule_priors": {
+  "BG": {
+   "rho_med": 0.4566855710537219,
+   "rho_lat": 0.29753403725502375
+  },
+  "IG_GB": {
+   "rho_med": 0.5883425936313658,
+   "rho_lat": 0.3144065978742253
+  }
+ },
+ "n_scans": 100,
+ "planes": {
+  "BG": {
+   "coef": [
+    0.4731784012933445,
+    1.9580884483742347,
+    1.269013935744131
+   ],
+   "n": 100,
+   "w_prior": {
+    "coef": [
+     9.101023220560341,
+     0.7894878674863434,
+     0.0431614887412988
+    ],
+    "sd": 2.542549781619164,
+    "clip_k": 3.0
+   }
+  },
+  "IG_GB": {
+   "coef": [
+    9.350189638144965,
+    1.7813033406017225,
+    1.3014822295433963
+   ],
+   "n": 100,
+   "w_prior": {
+    "coef": [
+     7.179728770636128,
+     0.6176202448739687,
+     0.04899879956459507
+    ],
+    "sd": 4.213764034485769,
+    "clip_k": 3.0
+   }
+  }
+ }
+}

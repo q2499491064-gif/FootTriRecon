@@ -1,0 +1,223 @@
+{
+ "schema": "girth_estimate_table/1",
+ "provenance": "dev_estimate",
+ "model": "uq-fbw-m1",
+ "b_mv_mm": {
+  "BG": 0.1,
+  "IG_GB": 2.7
+ },
+ "b_mv_sign": {
+  "BG": 0.0,
+  "IG_GB": 1.0
+ },
+ "b_mv_source": {
+  "BG": "specification 9.2: the Multiview hold-out bias of G_hat is within 0.1 mm (B4 widths and heights: +0.08 rendered, -0.01 SAM, 13-14 cases); sign not resolved",
+  "IG_GB": "decision thread 2026-10-19: G_hat - the 6.2a rule-corrected truth on the 13 Foot3D cases, +2.67 mm with B4 inputs (SAM); whether it carries over to the standing domain is unknown, so it widens sigma (bias_mode=sigma)"
+ },
+ "corr": {
+  "BG,IG_GB": 0.53,
+  "BG,FL": -0.12,
+  "BG,FW": 0.56,
+  "IG_GB,FL": -0.03,
+  "IG_GB,FW": 0.52
+ },
+ "corr_note": "Pearson correlation of the errors (G_hat - G; B4 FL, FW - the scan value) on 228 samples of 99 persons, UQ fBW G tier, set C0, exact silhouettes, leave one person out (`scripts/girth_estimate_stats.py` --recipe deployed; coefficients of m1 fitted on the true W, H' of the scans of the other persons, the deployed recipe (girth method v2); the earlier table (5d recipe: m1 fitted on the B4 rows) is kept under corr_5d_recipe); the B4 errors are the proxy of the errors of FL and FW of the constrained fit; no entry replaced: every bootstrap interval half-width <= 0.2.",
+ "corr_detail": {
+  "BG,IG_GB": {
+   "r": 0.534,
+   "ci95": [
+    0.384,
+    0.664
+   ],
+   "halfwidth": 0.14,
+   "used": 0.53,
+   "conservative": false
+  },
+  "BG,FL": {
+   "r": -0.12,
+   "ci95": [
+    -0.256,
+    0.022
+   ],
+   "halfwidth": 0.139,
+   "used": -0.12,
+   "conservative": false
+  },
+  "BG,FW": {
+   "r": 0.564,
+   "ci95": [
+    0.453,
+    0.663
+   ],
+   "halfwidth": 0.105,
+   "used": 0.56,
+   "conservative": false
+  },
+  "IG_GB,FL": {
+   "r": -0.031,
+   "ci95": [
+    -0.165,
+    0.109
+   ],
+   "halfwidth": 0.137,
+   "used": -0.03,
+   "conservative": false
+  },
+  "IG_GB,FW": {
+   "r": 0.516,
+   "ci95": [
+    0.41,
+    0.617
+   ],
+   "halfwidth": 0.104,
+   "used": 0.52,
+   "conservative": false
+  }
+ },
+ "n": 228,
+ "persons": 99,
+ "n_boot": 4000,
+ "max_halfwidth": 0.2,
+ "sigma_reg_rerun": {
+  "BG": {
+   "n": 228,
+   "sd": 6.983391785964914,
+   "rms": 7.048266323158035,
+   "bias": 1.0602787434254681,
+   "archive_gate": {
+    "n": 229,
+    "sd": 6.236814343445774,
+    "rms": 6.223183825142527
+   },
+   "archive_common": {
+    "n": 226,
+    "sd": 6.169307058416319,
+    "rms": 6.155646061768704,
+    "k68": 0.8415921634640211
+   }
+  },
+  "IG_GB": {
+   "n": 228,
+   "sd": 9.249316671240322,
+   "rms": 11.015388692208413,
+   "bias": 6.013663428798497,
+   "archive_gate": {
+    "n": 229,
+    "sd": 7.494440795725055,
+    "rms": 7.478075905026428
+   },
+   "archive_common": {
+    "n": 226,
+    "sd": 7.457149679374795,
+    "rms": 7.440650029532007,
+    "k68": 0.8950881102420641
+   }
+  }
+ },
+ "source": {
+  "samples": "b4_addviews_sim.py --mode uq --loading fBW --n 3 --sets C0 --masks d0 (seed 0)",
+  "n_records": 298,
+  "gate": "B4 |FL error| <= 6 mm and |FW error| <= 8 mm",
+  "regression": "deployed recipe (girth method v2): m1 on the true W, H' of the UQ fBW scans without the held-out person, robust B4 width, default heights"
+ },
+ "corr_5d_recipe": {
+  "corr": {
+   "BG,IG_GB": 0.46,
+   "BG,FL": -0.13,
+   "BG,FW": 0.45,
+   "IG_GB,FL": -0.01,
+   "IG_GB,FW": 0.32
+  },
+  "corr_note": "Pearson correlation of the errors (G_hat - G; B4 FL, FW - the scan value) on 228 samples of 99 persons, UQ fBW G tier, set C0, exact silhouettes, leave one person out (`scripts/girth_estimate_stats.py`); the B4 errors are the proxy of the errors of FL and FW of the constrained fit; no entry replaced: every bootstrap interval half-width <= 0.2.",
+  "corr_detail": {
+   "BG,IG_GB": {
+    "r": 0.464,
+    "ci95": [
+     0.292,
+     0.621
+    ],
+    "halfwidth": 0.165,
+    "used": 0.46,
+    "conservative": false
+   },
+   "BG,FL": {
+    "r": -0.126,
+    "ci95": [
+     -0.271,
+     0.023
+    ],
+    "halfwidth": 0.147,
+    "used": -0.13,
+    "conservative": false
+   },
+   "BG,FW": {
+    "r": 0.452,
+    "ci95": [
+     0.319,
+     0.566
+    ],
+    "halfwidth": 0.124,
+    "used": 0.45,
+    "conservative": false
+   },
+   "IG_GB,FL": {
+    "r": -0.006,
+    "ci95": [
+     -0.137,
+     0.132
+    ],
+    "halfwidth": 0.134,
+    "used": -0.01,
+    "conservative": false
+   },
+   "IG_GB,FW": {
+    "r": 0.319,
+    "ci95": [
+     0.17,
+     0.457
+    ],
+    "halfwidth": 0.144,
+    "used": 0.32,
+    "conservative": false
+   }
+  },
+  "n": 228,
+  "persons": 99,
+  "sigma_reg_rerun": {
+   "BG": {
+    "n": 228,
+    "sd": 6.366377810232249,
+    "rms": 6.352401936104596,
+    "bias": 0.003233358205901002,
+    "archive_gate": {
+     "n": 229,
+     "sd": 6.236814343445774,
+     "rms": 6.223183825142527
+    },
+    "archive_common": {
+     "n": 226,
+     "sd": 6.169307058416319,
+     "rms": 6.155646061768704,
+     "k68": 0.8415921634640211
+    }
+   },
+   "IG_GB": {
+    "n": 228,
+    "sd": 7.493615802266124,
+    "rms": 7.477182539189559,
+    "bias": 0.01648103330200101,
+    "archive_gate": {
+     "n": 229,
+     "sd": 7.494440795725055,
+     "rms": 7.478075905026428
+    },
+    "archive_common": {
+     "n": 226,
+     "sd": 7.457149679374795,
+     "rms": 7.440650029532007,
+     "k68": 0.8950881102420641
+    }
+   }
+  }
+ }
+}

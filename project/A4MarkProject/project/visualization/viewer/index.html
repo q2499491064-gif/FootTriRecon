@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <title>A4Scale-Foot Universal 3D Viewer</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <main class="viewer-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">A4Scale-Foot</p>
+          <h1>Universal 3D Viewer</h1>
+        </div>
+        <label class="file-button" for="model-input">
+          <span>打开 GLB</span>
+          <input id="model-input" type="file" accept=".glb,model/gltf-binary">
+        </label>
+      </header>
+
+      <section class="workspace" aria-label="三维模型查看器">
+        <div id="viewport" class="viewport">
+          <div class="viewport-guide" aria-hidden="true">
+            <span>左键旋转</span>
+            <span>滚轮缩放</span>
+            <span>右键平移</span>
+          </div>
+          <div id="status" class="status" data-state="idle" role="status" aria-live="polite">
+            请选择 GLB 文件，或通过统一命令启动 Viewer。
+          </div>
+        </div>
+
+        <aside class="control-panel" aria-label="模型控制与信息">
+          <section class="panel-section">
+            <div class="section-heading">
+              <p class="section-index">01</p>
+              <h2>显示模式</h2>
+            </div>
+            <div class="segmented-control" role="group" aria-label="显示模式">
+              <button class="mode-button is-active" type="button" data-mode="surface" aria-pressed="true">表面</button>
+              <button class="mode-button" type="button" data-mode="wireframe" aria-pressed="false">网格</button>
+              <button class="mode-button" type="button" data-mode="transparent" aria-pressed="false">半透明</button>
+            </div>
+            <button id="reset-view" class="secondary-button" type="button">重置视角</button>
+          </section>
+
+          <section class="panel-section">
+            <div class="section-heading">
+              <p class="section-index">02</p>
+              <h2>模型信息</h2>
+            </div>
+            <dl class="model-info">
+              <div><dt>文件名</dt><dd id="info-file">—</dd></div>
+              <div><dt>格式</dt><dd id="info-format">—</dd></div>
+              <div><dt>顶点</dt><dd id="info-vertices">—</dd></div>
+              <div><dt>面</dt><dd id="info-faces">—</dd></div>
+            </dl>
+            <h3>Bounding Box</h3>
+            <dl class="bounds-grid">
+              <div><dt>X</dt><dd id="info-x">—</dd></div>
+              <div><dt>Y</dt><dd id="info-y">—</dd></div>
+              <div><dt>Z</dt><dd id="info-z">—</dd></div>
+            </dl>
+          </section>
+
+          <section class="panel-section extension-section">
+            <div class="section-heading">
+              <p class="section-index">03</p>
+              <h2>扩展图层</h2>
+            </div>
+            <label class="toggle-row">
+              <span>Landmarks</span>
+              <input id="toggle-landmarks" type="checkbox">
+            </label>
+            <label class="toggle-row">
+              <span>Measurements</span>
+              <input id="toggle-measurements" type="checkbox">
+            </label>
+          </section>
+        </aside>
+      </section>
+    </main>
+
+    <script src="vendor/three.min.js"></script>
+    <script src="vendor/OrbitControls.js"></script>
+    <script src="vendor/GLTFLoader.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

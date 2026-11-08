@@ -1,0 +1,3 @@
+setuptools==83.0.0
+wheel==0.47.0
+ninja==1.13.2

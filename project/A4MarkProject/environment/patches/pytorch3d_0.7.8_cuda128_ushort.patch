@@ -1,0 +1,15 @@
+--- a/pytorch3d/csrc/pulsar/global.h
++++ b/pytorch3d/csrc/pulsar/global.h
+@@ -15,8 +15,10 @@
+ #endif
+ 
+ #if defined(_WIN64) || defined(_WIN32)
+-#define uint unsigned int
+-#define ushort unsigned short
++// CUDA 12.8 (CCCL 2.8) declares tuple specialisations for ushort1, uint1 ... built by token pasting; the
++// macros below turn them into 'unsigned short1' and break the build. Use typedefs instead (same meaning).
++typedef unsigned int uint;
++typedef unsigned short ushort;
+ #endif
+ 
+ #include "./logging.h" // <- include before torch/extension.h

@@ -1,0 +1,72 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#0000}canvas{display:block}</style></head>
+<body>
+<script src="three.min.js"></script>
+<script src="scene_data.js"></script>
+<script>
+// Headless render of triangle meshes with three.js (r128): soft studio light, ground shadow, no UI.
+const S = window.SCENE;
+const b64 = (s, T) => { const bin = atob(s); const u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return new T(u.buffer); };
+const renderer = new THREE.WebGLRenderer({antialias: true, alpha: true, preserveDrawingBuffer: true});
+renderer.setPixelRatio(1);
+renderer.setSize(S.width, S.height);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.outputEncoding = THREE.sRGBEncoding;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = S.exposure || 1.0;
+document.body.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+if (S.background) scene.background = new THREE.Color(S.background);
+// z up in the data; three.js is y up: the scene group is rotated -90 deg about x
+const root = new THREE.Group();
+root.rotation.x = -Math.PI / 2;
+scene.add(root);
+const box = new THREE.Box3();
+for (const m of S.meshes) {
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(b64(m.pos, Float32Array), 3));
+  g.setIndex(new THREE.BufferAttribute(b64(m.idx, Uint32Array), 1));
+  g.computeVertexNormals();
+  const mat = new THREE.MeshStandardMaterial({color: m.color, roughness: m.roughness ?? 0.55, metalness: m.metalness ?? 0.0, side: THREE.DoubleSide, flatShading: !!m.flat,
+    transparent: (m.opacity ?? 1) < 1, opacity: m.opacity ?? 1});
+  const mesh = new THREE.Mesh(g, mat);
+  mesh.castShadow = true; mesh.receiveShadow = true;
+  root.add(mesh);
+  g.computeBoundingBox(); box.union(g.boundingBox);
+}
+// bounds in data coordinates (x, y, z up)
+const c = box.getCenter(new THREE.Vector3()), sz = box.getSize(new THREE.Vector3());
+const R = Math.max(sz.x, sz.y, sz.z);
+const tgt = S.target ? new THREE.Vector3(...S.target) : c;
+const az = S.azim * Math.PI / 180, el = S.elev * Math.PI / 180, dist = (S.dist || 2.2) * R;
+// data frame (x, y, z) -> three frame (x, z, -y)
+const toThree = (p) => new THREE.Vector3(p.x, p.z, -p.y);
+const eyeData = new THREE.Vector3(tgt.x + dist * Math.cos(el) * Math.cos(az), tgt.y + dist * Math.cos(el) * Math.sin(az), tgt.z + dist * Math.sin(el));
+const cam = new THREE.PerspectiveCamera(S.fov || 28, S.width / S.height, R * 0.05, R * 20);
+cam.position.copy(toThree(eyeData));
+cam.lookAt(toThree(tgt));
+// ground plane (shadow catcher) just under the lowest point
+const floorZ = box.min.z - (S.floor_gap || 0.5);
+if (S.floor !== false) {
+  const gp = new THREE.Mesh(new THREE.PlaneGeometry(R * 12, R * 12), new THREE.ShadowMaterial({opacity: S.shadow_opacity ?? 0.32}));
+  gp.rotation.x = -Math.PI / 2; gp.position.set(c.x, floorZ, -c.y); gp.receiveShadow = true; scene.add(gp);
+  if (S.floor_color) { const fp = new THREE.Mesh(new THREE.PlaneGeometry(R * 12, R * 12), new THREE.MeshStandardMaterial({color: S.floor_color, roughness: 0.9})); fp.rotation.x = -Math.PI / 2; fp.position.set(c.x, floorZ - 0.05, -c.y); fp.receiveShadow = true; scene.add(fp); }
+}
+scene.add(new THREE.HemisphereLight(0xffffff, 0x9aa4b2, S.hemi ?? 0.75));
+const key = new THREE.DirectionalLight(0xffffff, S.key ?? 1.6);
+key.position.copy(toThree(new THREE.Vector3(tgt.x + R * 1.2, tgt.y - R * 1.6, tgt.z + R * 2.0)));
+key.target.position.copy(toThree(tgt));
+key.castShadow = true; key.shadow.mapSize.set(4096, 4096); key.shadow.bias = -0.0004; key.shadow.normalBias = R * 0.002;
+const sc = key.shadow.camera; sc.left = -R * 1.4; sc.right = R * 1.4; sc.top = R * 1.4; sc.bottom = -R * 1.4; sc.near = R * 0.2; sc.far = R * 8;
+scene.add(key); scene.add(key.target);
+const fill = new THREE.DirectionalLight(0xdfe8ff, S.fill ?? 0.55);
+fill.position.copy(toThree(new THREE.Vector3(tgt.x - R * 1.5, tgt.y + R * 1.0, tgt.z + R * 0.8)));
+scene.add(fill);
+const rim = new THREE.DirectionalLight(0xffffff, S.rim ?? 0.5);
+rim.position.copy(toThree(new THREE.Vector3(tgt.x - R * 0.3, tgt.y + R * 1.8, tgt.z + R * 1.0)));
+scene.add(rim);
+renderer.render(scene, cam);
+window.__done = true;
+</script>
+</body></html>

@@ -1,0 +1,85 @@
+# Reproducible Phase 3 command record (PowerShell)
+
+# Create the isolated environment. The first attempted pin, pip=24.3.1, is not
+# present in the configured conda channels and failed without creating an env.
+D:\Miniconda\Scripts\conda.exe create --name a4scale-focus python=3.10 pip=24.3.1 -y
+# Resolution used:
+D:\Miniconda\Scripts\conda.exe create --name a4scale-focus python=3.10 -y
+
+# Install the official CUDA 11.8 PyTorch wheels in the isolated env.
+D:\Miniconda\envs\a4scale-focus\python.exe -m pip install torch==2.5.1+cu118 torchvision==0.20.1+cu118 torchaudio==2.5.1+cu118 --index-url https://download.pytorch.org/whl/cu118
+
+# Clone the exact official source and all pinned submodules into ignored evidence.
+git clone --recurse-submodules https://github.com/OllieBoyne/FOCUS.git outputs/focus_source_audit/FOCUS-head
+git -C outputs/focus_source_audit/FOCUS-head checkout b98f5699c9148434d3ee16c3dd4d436d2560b822
+git -C outputs/focus_source_audit/FOCUS-head submodule update --init --recursive
+
+# Install official requirements. The literal manifest first failed because PyPI
+# has no distribution named pyav==13.1.0. The upstream code does not import pyav;
+# the published package for that exact version is av==13.1.0. The only manifest
+# substitution used was pyav==13.1.0 -> av==13.1.0.
+$resolvedRequirements = Get-Content outputs/focus_source_audit/FOCUS-head/requirements.txt | ForEach-Object { if ($_ -eq 'pyav==13.1.0') { 'av==13.1.0' } else { $_ } } | Where-Object { $_ -notmatch '^(torch|torchvision|torchaudio|pytorch3d)' }
+$resolvedRequirements | Set-Content -Encoding utf8 outputs/focus_demo/requirements-resolved.txt
+D:\Miniconda\envs\a4scale-focus\python.exe -m pip install -r outputs/focus_demo/requirements-resolved.txt
+
+# PyTorch3D exact-commit Windows build. Use MSVC 14.38 (CUDA 11.8 rejects the
+# installed MSVC 14.51), a short source path, and the recorded macro patch.
+git clone https://github.com/facebookresearch/pytorch3d.git outputs/p3d81
+git -C outputs/p3d81 checkout 81d82980bc82fd605f27cca87f89ba08af94db3d
+$pytorch3dPatch = (Resolve-Path experiments/focus_demo/patches/pytorch3d-windows-small-macro.patch).Path
+git -C outputs/p3d81 apply $pytorch3dPatch
+Push-Location outputs/p3d81
+cmd /c 'call C:\Program\Common7\Tools\VsDevCmd.bat -arch=x64 -host_arch=x64 -vcvars_ver=14.38 && set "PATH=%PATH:D:\Android\SDK\cmake\4.1.2\bin;=%" && set "FORCE_CUDA=1" && set "TORCH_CUDA_ARCH_LIST=8.9" && set "CUDA_HOME=C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v11.8" && D:\Miniconda\envs\a4scale-focus\python.exe setup.py bdist_wheel'
+$pytorch3dWheel = (Get-ChildItem dist\pytorch3d-*.whl | Select-Object -First 1).FullName
+D:\Miniconda\envs\a4scale-focus\python.exe -m pip install --no-deps $pytorch3dWheel
+Pop-Location
+
+# 2026-09-07 Multiview data gate recheck. The complete output is retained in
+# outputs/focus_demo/data_gate_2026-09-07.txt.
+Get-ChildItem datasets/Foot3D/Multiview -Recurse -File | Group-Object Extension | Sort-Object Count -Descending
+Get-ChildItem datasets/Foot3D/Multiview -Recurse -Directory | Where-Object Name -eq 'rgb'
+Get-ChildItem datasets/Foot3D/Multiview -Recurse -File -Include '*.jpg','*.jpeg'
+Get-ChildItem datasets/Foot3D/Multiview -Recurse -File -Filter 'colmap.json'
+Get-ChildItem datasets/Foot3D/Multiview -Recurse -File -Filter 'keypoints.json'
+
+# Official public input and reference image.
+curl.exe --fail --location --output outputs/focus_demo/input.png https://www.ollieboyne.com/FOCUS/images/itw_compressed/rgb/000813.png
+curl.exe --fail --location --output outputs/focus_demo/reference/000813_toc.png https://www.ollieboyne.com/FOCUS/images/itw_compressed/toc/000813.png
+New-Item -ItemType Directory -Force outputs/focus_demo/source | Out-Null
+Copy-Item outputs/focus_demo/input.png outputs/focus_demo/source/input.png
+
+# Official checkpoint, pinned to its model-repository commit.
+curl.exe --fail --location --retry 3 --output outputs/focus_demo/assets/densedepth_toc_predictor.pth https://huggingface.co/OllieBoyne/FOCUS/resolve/209bf35992d933f3486eaf919e87552f55fb2dc9/densedepth_toc_predictor.pth
+
+# First successful official predictor run (stdout/stderr captured in log.txt).
+D:\Miniconda\envs\a4scale-focus\python.exe experiments/focus_demo/run_official_predictor.py --focus-root outputs/focus_source_audit/FOCUS-head --input-dir outputs/focus_demo/source --checkpoint outputs/focus_demo/assets/densedepth_toc_predictor.pth --output-root outputs/focus_demo --batch-size 1
+
+# Phase 3 artifact and public-reference verification.
+D:\Miniconda\envs\a4scale-focus\python.exe experiments/focus_demo/verify_official_demo.py --output-root outputs/focus_demo --reference-toc outputs/focus_demo/reference/000813_toc.png
+
+# Complete official CLI import check. Module execution is required before an
+# editable install; direct `python FOCUS/run_focus.py` cannot resolve package FOCUS.
+Push-Location outputs/focus_source_audit/FOCUS-head
+D:\Miniconda\envs\a4scale-focus\python.exe -m FOCUS.run_focus --help
+Pop-Location
+
+# Formal calibrated Foot3D Multiview reproduction (sample 0037, 24 views).
+# The supplied dataset cameras are preserved exactly; COLMAP is not invoked.
+D:\Miniconda\envs\a4scale-focus\python.exe experiments/focus_demo/run_official_predictor.py --focus-root outputs/focus_source_audit/FOCUS-head --input-dir datasets/Foot3D/Multiview/Multiview/0037/rgb --checkpoint outputs/focus_demo/assets/densedepth_toc_predictor.pth --output-root outputs/focus_demo/multiview_0037 --batch-size 1
+
+# Freeze the first formal RGB input as the required PNG evidence artifact.
+D:\Miniconda\envs\a4scale-focus\python.exe -c "import cv2; image=cv2.imread(r'datasets\Foot3D\Multiview\Multiview\0037\rgb\IMG_6342.jpeg'); assert image is not None; assert cv2.imwrite(r'outputs\focus_demo\multiview_0037\input.png', image)"
+
+D:\Miniconda\envs\a4scale-foot\python.exe experiments/focus_demo/prepare_calibrated_sample.py --sample-dir datasets/Foot3D/Multiview/Multiview/0037 --prediction-dir outputs/focus_demo/multiview_0037/prediction --camera-output-dir outputs/focus_demo/multiview_0037/camera
+
+# Verify that the unmodified official loader accepts all supplied images, TOCs,
+# masks, normals, uncertainty maps, and cameras before optimization.
+Push-Location outputs/focus_source_audit/FOCUS-head
+D:\Miniconda\envs\a4scale-focus\python.exe -c "from pathlib import Path; from FOCUS.data.dataset import load_views; v=load_views(Path(r'D:\A4Scale-Foot\outputs\focus_demo\multiview_0037\prediction')); required={'R','T','C','cx','cy','f','width','height'}; assert len(v)==24; assert all(required.issubset(x.calibration_data) for x in v)"
+
+# Official FOCUS-O baseline, unchanged defaults (500 SGD + 500 Adam steps).
+D:\Miniconda\envs\a4scale-focus\python.exe -m FOCUS.run_focus --method o --source_folder D:\A4Scale-Foot\outputs\focus_demo\multiview_0037\prediction --output_folder D:\A4Scale-Foot\outputs\focus_demo\multiview_0037\focus_o
+Pop-Location
+
+# Full Phase 3 acceptance including official outputs, camera count, and OBJ geometry.
+D:\Miniconda\envs\a4scale-focus\python.exe experiments/focus_demo/verify_official_demo.py --output-root outputs/focus_demo/multiview_0037 --focus-o-dir outputs/focus_demo/multiview_0037/focus_o --focus-o-log outputs/focus_demo/multiview_0037/focus_o_console.log

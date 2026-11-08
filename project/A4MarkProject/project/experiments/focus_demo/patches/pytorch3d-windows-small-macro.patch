@@ -1,0 +1,11 @@
+diff --git a/pytorch3d/csrc/pulsar/gpu/commands.h b/pytorch3d/csrc/pulsar/gpu/commands.h
+index 1e8f83f..c6a44ed 100644
+--- a/pytorch3d/csrc/pulsar/gpu/commands.h
++++ b/pytorch3d/csrc/pulsar/gpu/commands.h
+@@ -13,2 +13,6 @@
+ #include <cooperative_groups.h>
++#if defined(_WIN32) && defined(small)
++// rpcndr.h defines `small` as a macro, colliding with a CUB member name.
++#undef small
++#endif
+ #include <cub/cub.cuh>

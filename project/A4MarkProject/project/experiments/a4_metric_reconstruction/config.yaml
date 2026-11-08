@@ -1,0 +1,13 @@
+experiment: CALIBRATED_CAMERA_ORACLE
+sample: '0037'
+source: outputs/focus_find_demo/focus_runtime/artifact_manifest.json
+source_frame: foot3d_0037_world
+source_unit: m
+target_unit: mm
+conversion: 1000
+alignment: none
+expected_vertices: 44395
+expected_faces: 88786
+expected_cameras: 24
+projection_tolerance_px: 0.00001
+real_a4_status: REAL_A4_VALIDATION_PENDING

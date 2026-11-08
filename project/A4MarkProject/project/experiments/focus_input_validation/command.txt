@@ -1,0 +1,12 @@
+# Phase 4 reproducible commands (PowerShell, from repository root)
+
+# Project-owned persisted-interface validation (all 24 views).
+D:\Miniconda\envs\a4scale-foot\python.exe utils/focus_input_validation.py --sample-dir datasets/Foot3D/Multiview/Multiview/0037 --prediction-dir outputs/focus_demo/multiview_0037/prediction --output outputs/focus_input_validation/0037/interface_report.json
+
+# Focused contract tests.
+D:\Miniconda\envs\a4scale-foot\python.exe -m pytest -q tests/test_focus_input_validation.py
+
+# Official runtime cross-check. Run from the frozen official FOCUS source root.
+Push-Location outputs/focus_source_audit/FOCUS-head
+D:\Miniconda\envs\a4scale-focus\python.exe -c "from pathlib import Path; import json, numpy as np, torch; from FOCUS.data.io import load_images_from_dir; from FOCUS.toc_prediction.predict import _preprocess_image; from FOCUS.data.dataset import load_view; sample=Path(r'D:\A4Scale-Foot\datasets\Foot3D\Multiview\Multiview\0037'); pred=Path(r'D:\A4Scale-Foot\outputs\focus_demo\multiview_0037\prediction'); images,keys=load_images_from_dir(sample/'rgb'); assert len(images)==24; tensor=_preprocess_image(images[0]); assert tensor.shape==(3,640,480) and tensor.dtype==torch.float32; np.testing.assert_allclose(tensor.numpy(),images[0].transpose(2,0,1)/255.0,rtol=0,atol=1e-7); view=load_view(pred/keys[0]); per=json.loads((pred/keys[0]/'colmap.json').read_text()); np.testing.assert_allclose(view.R,np.asarray(per['R']).T); np.testing.assert_allclose(view.T,np.asarray(per['T'])); assert view.toc_rgb.dtype==np.float32 and view.mask.dtype==np.bool_; print('OFFICIAL_RUNTIME_INTERFACE=PASS')"
+Pop-Location

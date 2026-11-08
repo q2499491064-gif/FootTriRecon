@@ -1,0 +1,6 @@
+# third-party data (CC BY-SA) and generated outputs are not committed
+data/
+outputs/
+__pycache__/
+.pytest_cache/
+*.egg-info/

@@ -1,0 +1,35 @@
+# Project-owned record of the completed Phase D FIND fit.  Paths are repository-relative.
+experiment:
+  id: find_baseline_foot3d_0015_a
+  purpose: reproduce frozen FIND parametric-foot fitting on one real Foot3D sample
+  sample_id: 0015-A
+  footedness: Left
+  pose: T-Pose
+input:
+  source_obj: datasets/Foot3D/raw/0015-A/0015-A.obj
+  raw_obj: datasets/Foot3D/raw/0015-A/0015-A.obj
+  processed_obj: datasets/Foot3D/raw/0015-A/0015-A.obj
+wrapper_config:
+  find_root: third_party/FIND/FIND-main
+  checkpoint_path: third_party/FOCUS/FOCUS-runtime/data/find/model.pth
+  output_dir: outputs/find_foot3d
+  device: cuda
+  fitting_iterations: 150
+  sample_count: 2048
+  latent_learning_rate: 2.0e-3
+  registration_learning_rate: 1.0e-3
+  seed: 20260905
+fitting_boundary:
+  weights_frozen: true
+  network_training_performed: false
+  optimized_latents_only: true
+  parameter_dimensions:
+    shape: 100
+    pose: 100
+    registration: 9
+    total: 209
+  parameter_layout:
+    shape: [0, 100]
+    pose: [100, 200]
+    registration: [200, 209]
+checkpoint_sha256: d53ecea1be9a5976815cfce8211d566bcb40f6a130450aee2c98c0518339ef76

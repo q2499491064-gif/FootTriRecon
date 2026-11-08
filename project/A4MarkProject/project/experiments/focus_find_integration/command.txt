@@ -1,0 +1,2 @@
+D:\Miniconda\envs\a4scale-foot\python.exe experiments/focus_find_integration/run_integration.py --config experiments/focus_find_integration/config.yaml --input datasets/Foot3D/Multiview/Multiview/0037/rgb/IMG_6342.jpeg
+D:\Miniconda\envs\a4scale-foot\python.exe experiments/focus_find_integration/verify_integration.py

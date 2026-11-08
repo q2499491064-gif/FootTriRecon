@@ -1,0 +1,32 @@
+{
+ "schema": "girth_sigma_v2/1",
+ "provenance": "dev_estimate",
+ "girth_method": "v4",
+ "recipe": "m1 fitted on W_rule, H', G of the UQ fBW scans (qc ok; W_rule = the scan width read at rho_med H' / rho_lat H' of height_priors.json, ghat_b4rule_width.py), robust B4 width with the prior refitted on W_rule, default heights (E3 for BG, E1 for IG_GB)",
+ "samples": "b4_addviews_sim.py --mode uq --n 3 --sets C0 --masks d0 --seed 0, B4 gate |FL error| <= 6, |FW error| <= 8 mm, E3 leave one person out (girth_estimate_stats.sample_rows)",
+ "statistic": "sigma_reg = RMS of the leave-one-person-out residual, bias included; k68, k95 = quantiles of |residual| / sigma_reg",
+ "notes": [
+  "Synthetic leave-one-person-out: the coefficients are refitted without the held-out person; the width prior of the clip is fitted on all scans, as for v2.",
+  "The sigma includes the residual bias of the recipe; the error in the target domain is rechecked on real persons (P01 / P02, local)."
+ ],
+ "planes": {
+  "BG": {
+   "sigma_reg": 7.964574914473005,
+   "k68": 0.7163711146883944,
+   "k95": 2.0936087212688665,
+   "bias": -3.9623302100929125,
+   "sd": 6.924209452600933,
+   "n": 228,
+   "persons": 99
+  },
+  "IG_GB": {
+   "sigma_reg": 12.806267537008113,
+   "k68": 0.8211293975999853,
+   "k95": 2.1533321161452794,
+   "bias": -9.660588749926687,
+   "sd": 8.42525075572968,
+   "n": 228,
+   "persons": 99
+  }
+ }
+}

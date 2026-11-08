@@ -1,0 +1,33 @@
+{
+ "schema": "girth_sigma_v2/1",
+ "provenance": "dev_estimate",
+ "girth_method": "v3",
+ "recipe": "m1 fitted on the true W, H' of the UQ fBW scans (qc ok), B4 hull-section width W_hull with the clip of v2 (girth_regression_r2.robust_w, UQ fBW prior), default heights (E3 for BG, E1 for IG_GB)",
+ "samples": "b4_addviews_sim.py --mode uq --n 3 --sets C0 --masks d0 --seed 0, B4 gate |FL error| <= 6, |FW error| <= 8 mm, E3 leave one person out (girth_estimate_stats.sample_rows); rows without W_hull dropped",
+ "statistic": "sigma_reg = RMS of the leave-one-person-out residual, bias included; k68, k95 = quantiles of |residual| / sigma_reg",
+ "notes": [
+  "NOT ADOPTED (reports/围度_v3_W_hull_结果.md): the Foot3D guard H2 failed (BG RMSE 9.08 vs v2 3.73 mm); girth method v2 stays.",
+  "The sigma comes from synthetic leave-one-person-out and includes the bias; the true error in the target domain is to be rechecked on real-person data.",
+  "W_hull (full extent of the hull section in z >= 1 mm) has the definition of the scan W the coefficients are trained on; the v1 / v2 B4 width is read at the prior heights rho H."
+ ],
+ "planes": {
+  "BG": {
+   "sigma_reg": 12.648393562404353,
+   "k68": 1.0770908588715025,
+   "k95": 1.9538340516241361,
+   "bias": -9.65151053890073,
+   "sd": 8.192961016146775,
+   "n": 228,
+   "persons": 99
+  },
+  "IG_GB": {
+   "sigma_reg": 19.261571113581123,
+   "k68": 1.1619036711995145,
+   "k95": 1.7207461279705423,
+   "bias": -16.029814600539005,
+   "sd": 10.703065097854495,
+   "n": 228,
+   "persons": 99
+  }
+ }
+}

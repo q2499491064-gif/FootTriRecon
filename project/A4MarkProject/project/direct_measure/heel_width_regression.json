@@ -1,0 +1,35 @@
+{
+ "model": "FL",
+ "coef": [
+  23.154103462936003,
+  0.15100619837563137
+ ],
+ "sd_loo": 3.886323669824273,
+ "rms_loo": 3.8254387546478066,
+ "n": 32,
+ "holdout": {
+  "gt_render": {
+   "n": 14,
+   "bias": -1.8370602689422901,
+   "sd": 3.638942098732749,
+   "median_abs": 0.9519951372340287
+  },
+  "sam": {
+   "n": 13,
+   "bias": -1.1289934290579948,
+   "sd": 3.448044684090978,
+   "median_abs": 1.292169703640866
+  }
+ },
+ "holdout_bias_mm": -1.4830268490001424,
+ "alt_FL_FW": {
+  "coef": [
+   20.32402228398836,
+   0.1022152286222344,
+   0.16360808007983338
+  ],
+  "sd_loo": 4.0056287369539145
+ },
+ "const_sd_loo": 4.929931726844238,
+ "source": "Foot3D Meshes pose A (32 persons, 0006 left out) HW = width of the section at u=0.16 FL, 1 <= z <= 25 mm (spec v2.4) against the truth FL; holdout = Foot3D Multiview 14 cases with the B4 FL (gt_render and unrefined SAM masks), mean of the two biases"
+}

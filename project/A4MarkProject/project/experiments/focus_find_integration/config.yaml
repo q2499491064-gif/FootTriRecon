@@ -1,0 +1,20 @@
+output_dir: outputs/focus_find_integration/0037_phase6
+focus_python: ../environment/runtime/Scripts/python.exe
+focus_root: third_party/FOCUS/FOCUS-runtime
+focus_runtime_script: reconstruction/focus_find/focus_runtime.py
+focus_prediction_dir: outputs/focus_demo/multiview_0037/prediction
+focus_toc_checkpoint: null
+timeout_seconds: 1800
+toc_batch_size: 1
+expected_side: L
+max_abs_coordinate: 10.0
+find:
+  find_root: third_party/FIND/Find-main
+  checkpoint_path: third_party/FOCUS/FOCUS-runtime/data/find/model.pth
+  output_dir: outputs/focus_find_integration/0037_phase6/find
+  device: cuda
+  fitting_iterations: 1
+  sample_count: 4
+  latent_learning_rate: 0.002
+  registration_learning_rate: 0.001
+  seed: 20260907

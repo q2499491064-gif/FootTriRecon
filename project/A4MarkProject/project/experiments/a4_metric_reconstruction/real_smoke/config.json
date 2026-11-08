@@ -1,0 +1,71 @@
+{
+  "a4_detector": "PUBLIC_API_DEFAULTS",
+  "camera_recovery": "PUBLIC_API_DEFAULTS",
+  "focus": {
+    "batch_size": 1,
+    "expected_side": null,
+    "find_checkpoint": "third_party/FOCUS/FOCUS-runtime/data/find/model.pth",
+    "find_revision": "4c6e28c9334704c32c27e2fe54be9fbcc400807e",
+    "find_root": "third_party/FIND/FIND-main",
+    "find": {
+      "device": "cuda",
+      "fitting_iterations": 1,
+      "latent_learning_rate": 0.002,
+      "registration_learning_rate": 0.001,
+      "sample_count": 4,
+      "seed": 20260907
+    },
+    "focus_python": "../environment/runtime/Scripts/python.exe",
+    "focus_revision": "b98f5699c9148434d3ee16c3dd4d436d2560b822",
+    "focus_root": "third_party/FOCUS/FOCUS-runtime",
+    "max_abs_coordinate": 10.0,
+    "timeout_seconds": 3600,
+    "toc_checkpoint": "pretrained/FOCUS_TOC/densedepth_toc_predictor.pth"
+  },
+  "focus_preprocessing": "OFFICIAL_UNMODIFIED",
+  "human_gate_initial": "PENDING",
+  "input_type": "REAL_PHONE_A4",
+  "main_python": "../environment/runtime/Scripts/python.exe",
+  "metric_scale_source": "A4_METRIC_CAMERA",
+  "phase5_base_commit": "f9ee56e6e21c3c8bc505c4939b6db7e9a18942ce",
+  "rectification": "PUBLIC_API_DEFAULTS",
+  "retry_policy": "NONE",
+  "runtime_assets": [
+    {
+      "name": "focus_upstream_checkout",
+      "relative_path": "third_party/FOCUS"
+    },
+    {
+      "name": "pytorch3d_checkout",
+      "relative_path": "pytorch3d"
+    },
+    {
+      "name": "focus_toc_checkpoint",
+      "relative_path": "pretrained/FOCUS_TOC/densedepth_toc_predictor.pth"
+    },
+    {
+      "name": "focus_source_audit",
+      "relative_path": "third_party/FOCUS/FOCUS-runtime"
+    },
+    {
+      "name": "stage3_phase5_oracle_evidence",
+      "relative_path": "outputs/focus_find_demo"
+    }
+  ],
+  "schema_version": "real-a4-smoke-config-1",
+  "stage_order": [
+    "S0",
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8",
+    "S9",
+    "S10",
+    "S11",
+    "S12"
+  ]
+}

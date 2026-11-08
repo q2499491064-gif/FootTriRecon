@@ -1,0 +1,81 @@
+phase: 3
+experiment: focus_official_demo
+status: pass
+phase_4_gate: true
+
+environment:
+  conda_name: a4scale-focus
+  python: "3.10.21"
+  torch: "2.5.1+cu118"
+  torchvision: "0.20.1+cu118"
+  torchaudio: "2.5.1+cu118"
+  cuda_runtime: "11.8"
+  gpu: NVIDIA GeForce RTX 4070 Laptop GPU
+  device: cuda:0
+
+focus:
+  repository: https://github.com/OllieBoyne/FOCUS.git
+  commit: b98f5699c9148434d3ee16c3dd4d436d2560b822
+  source_path: third_party/FOCUS/FOCUS-runtime
+  source_modified: false
+  method: o
+  make_predictions_flag: false
+  optimizer_defaults_unchanged: true
+
+checkpoint:
+  repository: https://huggingface.co/OllieBoyne/FOCUS
+  repository_commit: 209bf35992d933f3486eaf919e87552f55fb2dc9
+  path: pretrained/FOCUS_TOC/densedepth_toc_predictor.pth
+  bytes: 290404554
+  sha256: 46a63dd19340be7421e02b00d50f288cbe4a4c965cfea3d756a4dac2210b2ccb
+
+input:
+  dataset: Foot3D Multiview
+  sample_id: "0037"
+  sample_path: datasets/Foot3D/Multiview/Multiview/0037
+  rgb_path: datasets/Foot3D/Multiview/Multiview/0037/rgb
+  view_count: 24
+  first_image: IMG_6342.jpeg
+  first_image_sha256: 91f292ab69c45000d8201a7f420cb4a1d0e6c8043d4470c0b10e82ecaba8b4ef
+  camera_path: datasets/Foot3D/Multiview/Multiview/0037/colmap.json
+  camera_sha256: d72b87b6d0c32e0c3e28ca75aff29871b20cc792be8987303b8fd10e3191ac46
+  width: 480
+  height: 640
+
+prediction:
+  batch_size: 1
+  resize_width: 480
+  resize_height: 640
+  output_root: outputs/focus_demo/multiview_0037
+  elapsed_seconds: 4.135576
+  predicted_footedness:
+    L: 24
+    R: 0
+
+camera:
+  source: foot3d_multiview_supplied_colmap
+  generated: false
+  fabricated: false
+  coordinate_conversion_in_adapter: false
+  per_view_layout_only: true
+  colmap_executable_required: false
+
+focus_o:
+  output_path: outputs/focus_demo/multiview_0037/focus_o
+  runtime_seconds: 21.005864300008398
+  use_uncertainty: true
+  num_samples_per_view: 100
+  is_world_space: true
+  vertex_count: 44395
+  face_count: 88786
+  mesh_sha256: bf94dc34d2ce581fb24f71a31c16f650f4066c1adeb51000eba2501333e6afd5
+
+public_single_image_reference:
+  status: pass
+  foreground_mask_iou: 0.9785300957222433
+  intersection_color_mae_uint8: 4.60484138388416
+
+acceptance:
+  status: pass
+  manifest: outputs/focus_demo/multiview_0037/acceptance.json
+  manifest_sha256: 42f56d8ea91ad11fd2e330eca52e45a9c30a349bcac01b898a4117d8c3818fd9

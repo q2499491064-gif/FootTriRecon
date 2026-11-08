@@ -1,0 +1,45 @@
+phase: 4
+experiment: focus_input_validation
+status: pass
+scope: image_to_focus_output_only
+find_invoked: false
+
+sample:
+  dataset: Foot3D Multiview
+  id: "0037"
+  path: datasets/Foot3D/Multiview/Multiview/0037
+  views: 24
+  representative_view: IMG_6342
+  image_size_wh: [480, 640]
+
+prediction:
+  path: outputs/focus_demo/multiview_0037/prediction
+  target_size_wh: [480, 640]
+  input_color_order: RGB
+  input_layout: HWC
+  tensor_layout: CHW
+  tensor_dtype: float32
+  scale_divisor: 255
+  imagenet_mean: [0.485, 0.456, 0.406]
+  imagenet_std: [0.229, 0.224, 0.225]
+  crop: false
+  preserve_aspect: true
+
+coordinates:
+  image_order: xy
+  image_origin: top-left
+  image_x_positive: right
+  image_y_positive: down
+  toc_channels: RGB_to_normalized_XYZ
+  toc_transform_applied: false
+  camera_loader_transform: transpose_R_keep_T_C
+
+label:
+  predicted: L
+  predicted_views: 24
+  ground_truth_available: false
+
+output:
+  report: outputs/focus_input_validation/0037/interface_report.json
+  log: outputs/focus_input_validation/0037/log.txt
+  official_runtime_log: outputs/focus_input_validation/0037/official_runtime_check.log

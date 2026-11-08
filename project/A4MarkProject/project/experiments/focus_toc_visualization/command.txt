@@ -1,0 +1,1 @@
+D:\Miniconda\envs\a4scale-foot\python.exe -m visualization.focus.toc_visualizer --rgb outputs/focus_demo/multiview_0037/prediction/IMG_6342/rgb.png --toc outputs/focus_demo/multiview_0037/prediction/IMG_6342/toc.png --output-dir outputs/focus_toc_visualization/0037/IMG_6342

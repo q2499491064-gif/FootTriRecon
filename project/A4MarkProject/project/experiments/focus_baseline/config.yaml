@@ -1,0 +1,31 @@
+schema_version: 1
+phase: 8
+sample_id: "0037"
+
+reconstruction_mesh: outputs/focus_find_demo/reconstruction.obj
+reconstruction_sha256: 727f3b90c4f7d3d455f60d7eed6b07f35d04c3554e736eba9af017b581a6e0c0
+ground_truth_mesh: datasets/Foot3D/Multiview/Multiview/0037/mesh.obj
+ground_truth_sha256: 923ab52e01ca4b4228de1703ad9d9441e95ebe2bff7118909b0b540b3e4d9c45
+phase7_results: experiments/focus_find_demo/results.json
+phase7_results_sha256: 7b77fb8b333a09a3aec1eb753d930e09554a1626eca5ab09ae4bf2e68f5b08d1
+output_dir: outputs/focus_baseline/0037_run_004
+
+sampling:
+  method: triangle_area_weighted_uniform_barycentric
+  surface_points_per_mesh: 100000
+  seed: 20260908
+
+alignment: none_shared_dataset_coordinates
+coordinate_unit: meter
+report_unit: millimeter
+report_scale: 1000.0
+
+geometry:
+  chamfer: symmetric_mean_euclidean_l1
+  point_distance: prediction_to_ground_truth_mean_euclidean
+  nearest_neighbour_backend: open3d_kdtree_cpu
+
+dimensions:
+  method: axis_aligned_full_extent
+  length_axis: x
+  width_axis: y

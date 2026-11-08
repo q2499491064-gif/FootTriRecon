@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "shoe_cavity"
+version = "0.1.0"
+description = "FootTriRecon part 2: section-driven chance-constrained shoe cavity optimisation"
+requires-python = ">=3.10"
+dependencies = ["numpy", "scipy"]
+
+[project.optional-dependencies]
+opt = ["cvxpy"]
+test = ["pytest"]
+plot = ["matplotlib"]
+print = ["scikit-image", "matplotlib"]  # printable shoe body (task 7): marching cubes, point-in-polygon, figures
+verify = ["trimesh", "shapely", "manifold3d", "scikit-fem", "mapbox-earcut", "rtree", "pillow"]  # independent 3D wear check and section FE (scripts/virtual_wear_3d.py, section_fe.py)
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
